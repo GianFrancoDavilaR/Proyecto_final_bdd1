@@ -1,0 +1,140 @@
+/* ======= ESTILO BCP ======= */
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background-color: #f4f7fa;
+    margin: 0;
+    padding: 0;
+}
+
+header {
+    background-color: #0033a0;
+    color: white;
+    padding: 15px;
+    text-align: center;
+    font-weight: bold;
+    font-size: 22px;
+}
+
+.container {
+    width: 90%;
+    max-width: 900px;
+    margin: 30px auto;
+    background: white;
+    padding: 25px 30px;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+}
+
+h2 {
+    color: #0033a0;
+    margin-bottom: 15px;
+}
+
+input, select {
+    width: 100%;
+    padding: 12px;
+    margin-top: 6px;
+    margin-bottom: 15px;
+    border: 2px solid #d6d9de;
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+button {
+    width: 100%;
+    background-color: #0033a0;
+    color: white;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+button:hover {
+    background-color: #00267a;
+}
+
+a.btn-link {
+    display: inline-block;
+    margin-top: 10px;
+    background-color: #9cc3ff;
+    padding: 8px 15px;
+    color: #0033a0;
+    font-weight: bold;
+    border-radius: 6px;
+    text-decoration: none;
+}
+
+a.btn-link:hover {
+    background-color: #7eb0ff;
+}
+
+/* Tarjetas de cuentas */
+.card {
+    background: #e8eef8;
+    padding: 15px;
+    border-radius: 12px;
+    margin-bottom: 12px;
+    border-left: 5px solid #0033a0;
+}
+
+.card h3 {
+    margin: 0;
+    color: #0033a0;
+}
+
+.card p {
+    margin: 6px 0;
+}
+
+/* Botones alineados */
+.btn-row {
+    display: flex;
+    gap: 15px;
+}
+
+.btn-small {
+    flex: 1;
+}
+.tabla-mov {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+.tabla-mov th {
+    background-color: #0033a0;
+    color: white;
+    padding: 8px;
+    text-align: left;
+}
+
+.tabla-mov td {
+    border-bottom: 1px solid #d6d9de;
+    padding: 6px 8px;
+}
+
+.tabla-mov tr:nth-child(even) {
+    background-color: #f1f4fb;
+}
+
+.paginacion {
+    margin-top: 15px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+/* Para evitar scroll horizontal */
+body {
+    overflow-x: hidden;
+}
+
+/* Animaciones sutiles */
+input:focus {
+    outline: none;
+    border-color: #0033a0;
+    box-shadow: 0 0 4px rgba(0, 51, 160, 0.3);
+}

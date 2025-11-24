@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Banco BCP - Nueva cuenta</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<header>Banco BCP - Abrir cuenta adicional</header>
+
+<div class="container">
+
+    <h2>Nueva cuenta para {{ cliente.nombres }} {{ cliente.apellidos }}</h2>
+
+    <form method="POST" action="/nueva_cuenta">
+
+        <input type="hidden" name="id_cliente" value="{{ id_cliente }}">
+
+        <label>Tipo de cuenta</label>
+        <select name="tipo_cuenta">
+            <option value="ahorro">Ahorro</option>
+            <option value="corriente">Corriente</option>
+        </select>
+
+        <label>Moneda</label>
+        <select name="moneda">
+            <option value="PEN">Soles (PEN)</option>
+            <option value="USD">Dólares (USD)</option>
+        </select>
+
+        <button type="submit">Crear cuenta</button>
+    </form>
+
+    <a href="/dashboard/{{ id_cliente }}" class="btn-link">← Volver al dashboard</a>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Movimientos</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<header>Banco BCP - Movimientos</header>
+
+<div class="container">
+
+    <h2>Movimientos de {{ cuenta }}</h2>
+
+    <table class="tabla-mov">
+        <thead>
+            <tr>
+                <th>Fecha y hora</th>
+                <th>Tipo</th>
+                <th>Monto</th>
+                <th>Descripción</th>
+                <th>Origen</th>
+                <th>Destino</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for m in movs %}
+            <tr>
+                <td>{{ m.fecha_hora }}</td>
+                <td>{{ m.tipo }}</td>
+                <td>{{ "%.2f"|format(m.monto) }}</td>
+                <td>{{ m.descripcion }}</td>
+                <td>{{ m.cuenta_origen }}</td>
+                <td>{{ m.cuenta_destino }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <div class="paginacion">
+        {% if page > 0 %}
+            <a class="btn-link" href="?page={{ page - 1 }}">⟵ Anterior</a>
+        {% endif %}
+        <span>Página {{ page + 1 }}</span>
+        {% if movs|length == 50 %}
+            <a class="btn-link" href="?page={{ page + 1 }}">Siguiente ⟶</a>
+        {% endif %}
+    </div>
+
+    <div style="margin-top: 15px;">
+        <a href="javascript:history.back()" class="btn-link">← Volver al dashboard</a>
+    </div>
+
+</div>
+
+</body>
+</html>

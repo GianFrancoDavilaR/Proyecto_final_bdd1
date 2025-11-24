@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Banco BCP - Registro</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<header>Banco BCP - Abrir nueva cuenta</header>
+
+<div class="container">
+
+    <h2>Registra tus datos</h2>
+
+    <form method="POST" action="/registro_cliente">
+
+        <label>DNI</label>
+        <input type="text" name="dni" required>
+
+        <label>Nombres</label>
+        <input type="text" name="nombres" required>
+
+        <label>Apellidos</label>
+        <input type="text" name="apellidos" required>
+
+        <label>Fecha de nacimiento</label>
+        <input type="date" name="fecha_nac" required>
+
+        <label>Email</label>
+        <input type="email" name="email" required>
+
+        <label>Teléfono</label>
+        <input type="text" name="telefono">
+
+        <label>Dirección</label>
+        <input type="text" name="direccion">
+
+        <hr style="margin: 18px 0;">
+
+        <h3>Cuenta a crear</h3>
+
+        <label>Tipo de cuenta</label>
+        <select name="tipo_cuenta">
+            <option value="ahorro">Ahorro</option>
+            <option value="corriente">Corriente</option>
+        </select>
+
+        <label>Moneda</label>
+        <select name="moneda">
+            <option value="PEN">Soles (PEN)</option>
+            <option value="USD">Dólares (USD)</option>
+        </select>
+
+        <button type="submit">Crear cliente y cuenta</button>
+    </form>
+
+    <a href="/" class="btn-link">← Volver al login</a>
+
+</div>
+
+</body>
+</html>

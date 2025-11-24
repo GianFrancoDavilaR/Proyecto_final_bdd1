@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Retiro - BCP</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<header>Banco BCP - Retiro</header>
+
+<div class="container">
+
+    <h2>Retiro de cuenta</h2>
+
+    <form action="/retiro" method="POST">
+
+        <label>Número de cuenta</label>
+        <input type="text" name="cuenta" value="{{ cuenta }}" readonly>
+
+        <label>Monto a retirar</label>
+        <input type="number" name="monto" step="0.01" required>
+
+        <!-- IMPORTANTE -->
+        <input type="hidden" name="id_cliente" value="{{ id_cliente }}">
+
+        <button type="submit">Realizar retiro</button>
+    </form>
+
+    <a href="/dashboard/{{ id_cliente }}" class="btn-link">← Volver al dashboard</a>
+
+</div>
+</body>
+</html>

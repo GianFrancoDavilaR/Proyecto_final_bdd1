@@ -1,0 +1,38 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environment
+venv/
+.venv/
+ENV/
+env/
+env.bak/
+venv.bak/
+
+# macOS files
+.DS_Store
+
+# IDE / editor files
+.vscode/
+.idea/
+
+# Logs
+*.log
+
+# Flask instance folder
+instance/
+
+# Python eggs
+*.egg-info/
+*.egg
+dist/
+build/
+
+# SQLite databases (por si acaso)
+*.sqlite3
+*.db
+
+# Environment variables
+.env

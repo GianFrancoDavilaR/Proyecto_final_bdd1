@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Banco BCP - Login</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <script defer src="/static/script.js"></script>
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, #0033a0 0%, #0058d0 50%, #4fa3ff 100%);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .login-card {
+            background: #ffffff;
+            width: 420px;
+            padding: 32px 36px 40px;
+            border-radius: 18px;
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25);
+            text-align: center;
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        .logo-bcp {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 10px;
+            border-radius: 20px;
+            background: linear-gradient(135deg, #ff6b00, #ff9f1c);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ffffff;
+            font-weight: 800;
+            font-size: 28px;
+        }
+
+        .login-subtitle {
+            font-size: 13px;
+            color: #63708a;
+            margin-bottom: 20px;
+        }
+
+        .login-title {
+            color: #0033a0;
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .input-wrapper {
+            margin-top: 18px;
+            text-align: left;
+        }
+
+        .input-label {
+            font-size: 13px;
+            color: #4b5670;
+            margin-bottom: 6px;
+        }
+
+        .login-input {
+            width: 100%;
+            padding: 12px 10px;
+            border-radius: 10px 10px 0 0;
+            border: 1px solid #d6d9de;
+            border-bottom: none;
+            font-size: 15px;
+            box-sizing: border-box;
+        }
+
+        .login-input:focus {
+            outline: none;
+            border-color: #0033a0;
+        }
+
+        .input-underline {
+            height: 2px;
+            width: 100%;
+            background: #e0e3ea;
+            margin-bottom: 4px;
+        }
+
+        .sugerencias {
+            margin-top: 0;
+            padding-left: 0;
+            border: 1px solid #d6d9de;
+            border-radius: 0 0 10px 10px;
+            list-style: none;
+            max-height: 180px;
+            overflow-y: auto;
+            background: #ffffff;
+        }
+
+        .sugerencias li {
+            padding: 9px 12px;
+            cursor: pointer;
+            border-bottom: 1px solid #f1f1f1;
+            font-size: 14px;
+        }
+
+        .sugerencias li:last-child {
+            border-bottom: none;
+        }
+
+        .sugerencias li:hover {
+            background: #f1f4ff;
+        }
+
+        .help-text {
+            margin-top: 8px;
+            font-size: 12px;
+            color: #8a94a8;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(16px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="login-card">
+        <div class="logo-bcp">BCP</div>
+        <div class="login-subtitle">Banca por Internet</div>
+        <div class="login-title">Acceso a tu cuenta</div>
+
+        <div class="input-wrapper">
+            <div class="input-label">Busca tu nombre</div>
+            <input type="text" id="buscar" class="login-input"
+                   placeholder="Escribe tu nombre..." autocomplete="off">
+            <div class="input-underline"></div>
+            <ul id="resultados" class="sugerencias"></ul>
+        </div>
+
+        <div class="help-text">
+            Empieza a escribir y selecciona tu nombre para ingresar.
+        </div>
+        <div class="help-text" style="margin-top: 14px;">
+            ¿Eres nuevo en el banco?
+            <br>
+            <a href="/registro_cliente" class="btn-link" style="margin-top:6px; display:inline-block;">
+                Abrir mi primera cuenta
+            </a>
+        </div>
+        
+    </div>
+
+</body>
+</html>

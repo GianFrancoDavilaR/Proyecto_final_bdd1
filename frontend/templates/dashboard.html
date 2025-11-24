@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<header>Banco BCP - Dashboard</header>
+
+<div class="container">
+
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 15px;">
+        <div>
+            <div style="font-size:18px; font-weight:700; color:#0033a0;">
+                Bienvenido, {{ nombre_cliente }}
+            </div>
+            <div style="font-size:13px; color:#7c8698;">
+                Aquí puedes ver y gestionar tus cuentas.
+            </div>
+        </div>
+        <div>
+            <a href="/nueva_cuenta_view/{{ id_cliente }}" class="btn-link">Abrir nueva cuenta</a>
+            <a href="/logout" class="btn-link">Cerrar sesión</a>
+        </div>
+    </div>
+    
+    
+    <h2>Mis Cuentas</h2>
+
+    {% for c in cuentas %}
+        <div class="card">
+            <h3>{{ c.numero_cuenta }}</h3>
+            <p>Tipo: {{ c.tipo }}</p>
+            <p>Moneda: {{ c.moneda }}</p>
+            <p><strong>Saldo:</strong> {{ c.saldo_actual }}</p>
+
+            <div class="btn-row">
+                <a class="btn-link btn-small"
+                   href="/deposito_view?cuenta={{ c.numero_cuenta }}&id_cliente={{ id_cliente }}">
+                    Depósito
+                </a>
+                <a class="btn-link btn-small"
+                   href="/retiro_view?cuenta={{ c.numero_cuenta }}&id_cliente={{ id_cliente }}">
+                    Retiro
+                </a>
+                <a class="btn-link btn-small"
+                   href="/transferencia_view?origen={{ c.numero_cuenta }}&id_cliente={{ id_cliente }}">
+                    Transferencia
+                </a>
+                <a class="btn-link btn-small"
+                   href="/movimientos/{{ c.numero_cuenta }}">
+                    Movimientos
+                </a>
+            </div>
+        </div>
+    {% endfor %}
+
+</div>
+
+</body>
+</html>
